@@ -6,7 +6,11 @@ require('dotenv').config()
 
 const app = express()
 
-app.use(cors())
+app.use(cors({
+  origin: 'https://task-flow-eight-self.vercel.app',
+  methods: ['GET', 'POST', 'PATCH', 'DELETE'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}))
 app.use(express.json())
 app.use('/api/auth', require('./routes/authRoutes'))
 app.use('/api/tasks', protect, require('./routes/taskRoutes'))
